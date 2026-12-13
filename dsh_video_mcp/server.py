@@ -492,7 +492,9 @@ def serve():
         visual_files=[MODEL,PROJECTOR] if backend=='qwen' else [ROOT/'.venv-videochat3/Scripts/python.exe',ROOT/'models/VideoChat3-4B/model.safetensors.index.json',*[ROOT/'models/VideoChat3-4B'/f'model-{i:04d}-others-save_rank0.safetensors' for i in (1,2,3)]]
         ready=all(p.is_file() for p in [FFMPEG,FFPROBE,ASR/'model.bin',*visual_files])
         if backend=='qwen':ready=ready and bool(list((ROOT/'runtime/llama-cuda13').rglob('llama-server.exe')))
-        return {'ready':ready,'backend':backend,'backend_lifecycle':'on_demand_per_job','automatic_start':True,'automatic_stop':True,'home':str(ROOT),'schema_version':2,'evidence_channels':['independent_visual_text','speech_text','keyframe_images'],'model':str(MODEL) if backend=='qwen' else 'VideoChat3-4B-NF4','streaming':backend=='videochat3','max_range_seconds':1800,'network':'model inference is local; public URL download uses network; host provider may receive returned text AND keyframe images','recent_jobs':[json.loads(p.read_text(encoding='utf-8')) for p in jobs]}
+        return {'timeline':timeline_status(),'ready':ready,'backend':backend,'backend_lifecycle':'on_demand_per_job','automatic_start':True,'automatic_stop':True,'home':str(ROOT),'schema_version':2,'evidence_channels':['independent_visual_text','speech_text','keyframe_images'],'model':str(MODEL) if backend=='qwen' else 'VideoChat3-4B-NF4','streaming':backend=='videochat3','max_range_seconds':1800,'network':'model inference is local; public URL download uses network; host provider may receive returned text AND keyframe images','recent_jobs':[json.loads(p.read_text(encoding='utf-8')) for p in jobs]}
+    from .timeline_local import register, timeline_status
+    register(mcp)
     mcp.run(transport='stdio')
 
 def main(argv=None):

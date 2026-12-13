@@ -9,4 +9,4 @@
         args:
           - --home
           - INSTALL_DIR
-        toolCallTimeoutMs: 120000
+        toolCallTimeoutMs: 450000
